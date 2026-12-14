@@ -2,7 +2,6 @@ use std::env;
 use std::error::Error;
 
 fn main() -> Result<(), Box<dyn Error>> {
-    // Wczytuje .env z katalogu roboczego (np. onyx-cryptocli/), jeśli istnieje
     let _ = dotenvy::dotenv().ok();
 
     let url = env::var("CRYPTO_API_URL")
