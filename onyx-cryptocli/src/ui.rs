@@ -60,6 +60,7 @@ pub fn show_banner() {
 
     let subtitle = "   ━━━  C R Y P T O   C L I  ━━━";
 
+    clear_screen();
     type_print(banner, PURPLE, 2);
     type_print(subtitle, DARK_PURPLE, 40);
     println!();

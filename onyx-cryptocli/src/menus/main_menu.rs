@@ -1,4 +1,5 @@
 use crate::ui;
+use crate::engines::api_engine;
 
 pub struct MainMenu;
 
@@ -10,11 +11,20 @@ impl MainMenu {
             let choice = self.choose_option();
 
             match choice {
-                1 => {},
+                1 => {
+                    ui::clear_screen();
+                    api_engine::fetch_prices();
+                    ui::wait(3);
+                },
                 2 => {},
                 3 => {},
                 4 => {},
-                5 => {ui::clear_screen(); break;},
+                5 => {
+                    ui::clear_screen(); 
+                    println!("Closing app...");
+                    ui::wait(1);
+                    ui::clear_screen();
+                    break;},
                 _ => {}
             }
         }
