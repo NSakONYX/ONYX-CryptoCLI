@@ -1,28 +1,29 @@
 use crate::ui;
+use crate::menus::main_menu::MainMenu;
 
 
 
 pub struct App{
-    is_running: bool,
+    main_menu: MainMenu,
 }
 
 
 impl App {
     pub fn new() -> Self {
-        Self {is_running: true}
+        Self {
+            main_menu: MainMenu::new(),
+        }
     }
 
-    pub fn run(&mut self){
+    pub fn run(&self){
         self.app_start();
-        self.is_running = false;
+        self.main_menu.run();
+
     }
 
     fn app_start(&self){
         ui::show_banner();
     }
 
-    fn main_menu(&self) {
-        ui::clear_screen();
-        ui::show_main_menu();
-    }
+    
 }

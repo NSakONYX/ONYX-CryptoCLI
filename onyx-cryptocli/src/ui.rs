@@ -1,6 +1,7 @@
 use std::io::{self, IsTerminal, Write};
 use std::thread;
 use std::time::Duration;
+use std::process::Command;
 
 pub const PURPLE: &str = "\x1b[95m";
 pub const DARK_PURPLE: &str = "\x1b[35m";
@@ -11,8 +12,16 @@ pub const GRAY: &str = "\x1b[90m";
 pub const RESET: &str = "\x1b[0m";
 
 pub fn clear_screen() {
-    print!("\x1b[2J\x1b[H");
-    io::stdout().flush().unwrap();
+    if cfg!(target_os = "windows") {
+        Command::new("cmd")
+            .args(["/C", "cls"])
+            .status()
+            .unwrap();
+    } else {
+        Command::new("clear")
+            .status()
+            .unwrap();
+    }
 }
 
 pub fn type_print(text: &str, color: &str, delay_ms: u64) {
@@ -57,5 +66,26 @@ pub fn show_banner() {
 }
 
 pub fn show_main_menu(){
-    println!("{PURPLE}[1]{RESET} Show crypto tickers   {PURPLE}[2]{RESET} Alerts menu   {PURPLE}[3]{RESET} AI raport   {PURPLE}[4]{RESET} Settings")
+    println!("{PURPLE}[1]{RESET} Show crypto tickers   {PURPLE}[2]{RESET} Alerts menu   {PURPLE}[3]{RESET} AI raport   {PURPLE}[4]{RESET} Settings   {RED}[5]{RESET} Quit");
+    println!("{PURPLE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n{RESET}");
+}
+
+pub fn input_int(prompt: &str, redraw: fn()) -> i32 {
+    loop{
+        print!("{}", prompt);
+        io::stdout().flush().unwrap();
+
+        let mut input = String::new();
+        io::stdin().read_line(&mut input).unwrap();
+
+        match input.trim().parse::<i32>() {
+            Ok(number) => return number,
+            Err(_) => {
+                clear_screen();
+                redraw();
+                println!("{RED}Invalid input, please retry. {RESET}");
+            }
+        }
+    }
+
 }
