@@ -89,3 +89,7 @@ pub fn input_int(prompt: &str, redraw: fn()) -> i32 {
     }
 
 }
+
+pub fn wait(seconds: u64) {
+    thread::sleep(Duration::from_secs(seconds));
+}
