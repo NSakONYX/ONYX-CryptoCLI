@@ -1,14 +1,15 @@
 mod api_engine;
 
-use api_engine::ApiEngine;
-use std::env;
-use std::error::Error;
-use std::io::{self, Write};
+//use api_engine::ApiEngine;
+mod ui;
+//use std::env;
+//use std::error::Error;
+//use std::io::{self, Write};
 
 const CRYPTO_API_URL: &str = "https://data-api.binance.vision/api/v3/ticker/price";
 
-fn main() -> Result<(), Box<dyn Error>> {
-    let _ = dotenvy::dotenv().ok();
+fn main(){
+    /*let _ = dotenvy::dotenv().ok();
 
     let url = match env::var("CRYPTO_API_URL") {
         Ok(url) => url,
@@ -27,5 +28,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     output.flush()?;
 
-    Ok(())
+    Ok(())*/
+    ui::clear_screen();
+    ui::show_banner();
+    ui::show_main_menu();
 }

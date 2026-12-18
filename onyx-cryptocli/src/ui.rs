@@ -10,6 +10,11 @@ pub const YELLOW: &str = "\x1b[93m";
 pub const GRAY: &str = "\x1b[90m";
 pub const RESET: &str = "\x1b[0m";
 
+pub fn clear_screen() {
+    print!("\x1b[2J\x1b[H");
+    io::stdout().flush().unwrap();
+}
+
 pub fn type_print(text: &str, color: &str, delay_ms: u64) {
     let is_tty = io::stdout().is_terminal();
     let use_color = is_tty && std::env::var_os("NO_COLOR").is_none();
@@ -49,4 +54,8 @@ pub fn show_banner() {
     type_print(banner, PURPLE, 2);
     type_print(subtitle, DARK_PURPLE, 40);
     println!();
+}
+
+pub fn show_main_menu(){
+    println!("{PURPLE}[1]{RESET} Show crypto tickers   {PURPLE}[2]{RESET} Alerts menu   {PURPLE}[3]{RESET} AI raport   {PURPLE}[4]{RESET} Settings")
 }
