@@ -95,11 +95,37 @@ pub fn wait(seconds: u64) {
     thread::sleep(Duration::from_secs(seconds));
 }
 
-pub fn cryptomenu_show_ticker_header() {
-    println!("\n{:<15} {:>24}", "SYMBOL", "PRICE");
-    println!("{PURPLE}{}{RESET}\n", "━".repeat(40));
+pub fn move_cursor(row: usize, column: usize){
+    print!("\x1b[{};{}H", row, column);
+    io::stdout().flush().unwrap();
 }
 
-pub fn cryptomenu_show_ticker_row(symbol: &str, price: &str) {
-    println!("{:<15} {:>24}", symbol, price);
+pub fn hide_cursor() {
+    print!("\x1b[?25l");
+    io::stdout().flush().unwrap();
+}
+
+pub fn cryptomenu_show_ticker_header() {
+    println!("{:<15} {:>24} {:>24} {:>24} {:>24} {:>24}", "SYMBOL", "PRICE", "24H %", "24H HIGH", "24H LOW", "VOLUME");
+    println!("{PURPLE}{}{RESET}", "━".repeat(140));
+}
+
+pub fn cryptomenu_show_ticker_row(symbol: &str, price: &str, day_change: &str, day_high: &str, day_low: &str, volume: &str) {
+    let change = day_change.parse::<f64>().unwrap_or(0.0);
+
+    let color = if change > 0.0 {
+        GREEN
+    } else if change < 0.0 {
+        RED
+    } else {
+        GRAY
+    };
+
+    println!("{:<15} {GRAY}{:>24}{RESET} {color}{:>24}{RESET} {GRAY}{:>24} {:>24} {:>24}{RESET}", symbol, price, day_change, day_high, day_low, volume);
+    println!("{}","─".repeat(140));
+}
+
+pub fn reset_cursor() {
+    print!("\x1b[H");
+    io::stdout().flush().unwrap();
 }
