@@ -63,6 +63,7 @@ pub fn show_banner() {
     clear_screen();
     type_print(banner, PURPLE, 2);
     type_print(subtitle, DARK_PURPLE, 40);
+    hide_cursor();
     println!();
 }
 
@@ -95,6 +96,11 @@ pub fn wait(seconds: u64) {
     thread::sleep(Duration::from_secs(seconds));
 }
 
+pub fn reset_cursor() {
+    print!("\x1b[H");
+    io::stdout().flush().unwrap();
+}
+
 pub fn move_cursor(row: usize, column: usize){
     print!("\x1b[{};{}H", row, column);
     io::stdout().flush().unwrap();
@@ -105,9 +111,19 @@ pub fn hide_cursor() {
     io::stdout().flush().unwrap();
 }
 
+pub fn clear_scrollback() {
+    print!("\x1b[3J");
+    io::stdout().flush().unwrap();
+}
+
 pub fn cryptomenu_show_ticker_header() {
-    println!("{:<15} {:>24} {:>24} {:>24} {:>24} {:>24}", "SYMBOL", "PRICE", "24H %", "24H HIGH", "24H LOW", "VOLUME");
-    println!("{PURPLE}{}{RESET}", "━".repeat(140));
+    println!("{:<15} {:>20} {:>20} {:>20} {:>20} {:>20}", "SYMBOL", "PRICE", "24H %", "24H HIGH", "24H LOW", "VOLUME");
+    println!("{PURPLE}{}{RESET}", "─".repeat(120));
+}
+
+pub fn cryptomenu_show_ticker_options(page: usize, total_pages: usize, total_tickers: usize){
+    println!("\n{PURPLE}{}PAGE {} / {}  |  TOTAL TICKERS: {}{RESET}" , " ".repeat(43), page, total_pages, total_tickers);
+    println!{"{} {PURPLE}{}{RESET} {}", " ".repeat(20),"─".repeat(80)," ".repeat(20)}
 }
 
 pub fn cryptomenu_show_ticker_row(symbol: &str, price: &str, day_change: &str, day_high: &str, day_low: &str, volume: &str) {
@@ -121,11 +137,7 @@ pub fn cryptomenu_show_ticker_row(symbol: &str, price: &str, day_change: &str, d
         GRAY
     };
 
-    println!("{:<15} {GRAY}{:>24}{RESET} {color}{:>24}{RESET} {GRAY}{:>24} {:>24} {:>24}{RESET}", symbol, price, day_change, day_high, day_low, volume);
-    println!("{}","─".repeat(140));
+    println!("{:<15} {GRAY}{:>20}{RESET} {color}{:>20}{RESET} {GRAY}{:>20} {:>20} {:>20}{RESET}", symbol, price, day_change, day_high, day_low, volume);
+    println!("{}","─".repeat(120));
 }
 
-pub fn reset_cursor() {
-    print!("\x1b[H");
-    io::stdout().flush().unwrap();
-}
