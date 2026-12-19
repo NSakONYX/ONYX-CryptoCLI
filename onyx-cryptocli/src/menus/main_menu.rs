@@ -1,10 +1,16 @@
 use crate::ui;
-use crate::engines::api_engine;
+use crate::menus::crypto_menu::CryptoMenu;
 
-pub struct MainMenu;
+pub struct MainMenu{
+    crypto: CryptoMenu,
+}
 
 impl MainMenu {
-    pub fn new() -> Self {Self}
+    pub fn new() -> Self {
+        Self{
+            crypto: CryptoMenu::new(),
+        }
+    }
 
     pub fn run(&self){
         loop{
@@ -12,16 +18,14 @@ impl MainMenu {
 
             match choice {
                 1 => {
-                    ui::clear_screen();
-                    api_engine::fetch_prices();
-                    ui::wait(3);
+                    self.crypto.run();
                 },
                 2 => {},
                 3 => {},
                 4 => {},
                 5 => {
                     ui::clear_screen(); 
-                    println!("Closing app...");
+                    ui::type_print("Closing app...", ui::RED, 50);
                     ui::wait(1);
                     ui::clear_screen();
                     break;},
