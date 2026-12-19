@@ -15,7 +15,7 @@ impl App {
         }
     }
 
-    pub fn run(&self){
+    pub fn run(&mut self){
         self.app_start();
         self.main_menu.run();
 

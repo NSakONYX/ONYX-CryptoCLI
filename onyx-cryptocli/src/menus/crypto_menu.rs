@@ -1,60 +1,142 @@
 use crate::engines::api_engine;
+use crate::engines::api_engine::Ticker;
 use crate::ui;
 use std::io::repeat;
+use crossterm::event::{
+    poll, read, Event, KeyCode, KeyEventKind
+};
+use crossterm::terminal::{enable_raw_mode, disable_raw_mode};
+use std::time::{Duration, Instant};
 
-pub struct CryptoMenu;
+
+
+
+pub struct CryptoMenu{
+    page: usize,
+    page_size: usize,
+}
 
 impl CryptoMenu{
-    pub fn new() -> Self {Self}
-
-    pub fn run(&self) {
-        ui::clear_screen();
-        loop{
-            self.show_page();
-            ui::wait(1);
+    pub fn new() -> Self {
+        Self{
+            page: 0,
+            page_size: 6,
         }
     }
 
-    fn show_page(&self){
-        
-        
-        match api_engine::fetch_prices(){
-            Ok(data) => {
-                ui::reset_cursor();   
-                ui::clear_scrollback();
-                ui::hide_cursor();
-                ui::cryptomenu_show_ticker_header();
+    pub fn run(&mut self) {
+        ui::clear_screen();
 
-                let page: usize = 0;
-                let page_size: usize = 6;
-                let total_tickers = data.len();
-                let total_pages = total_tickers.div_ceil(page_size);
-
-                for ticker in data.iter().take(6){
-                    ui::cryptomenu_show_ticker_row(
-                        &ticker.symbol, 
-                        &ticker.last_price,
-                        &ticker.price_change_percent,
-                        &ticker.high_price,
-                        &ticker.low_price,
-                        &ticker.quote_volume
-                    );
-                }
-                ui::cryptomenu_show_ticker_footer(
-                    if total_pages == 0 {0} else { page + 1 },
-                    total_pages,
-                    total_tickers
-                );
-                ui::cryptomenu_show_options();
-                
-            },
+        let mut data = match api_engine::fetch_prices() {
+            Ok(data) => data,
             Err(error) => {
                 println!("{}", error);
-            },
+                return;
+            }
+        };
+        
+        let mut last_refresh = Instant::now();
+        enable_raw_mode().unwrap();
+
+        self.show_page(&data);
+
+        loop {
+            let total_pages = data.len().div_ceil(self.page_size);
+            
+            if poll(Duration::from_millis(50)).unwrap() {
+                if let Event::Key(key) = read().unwrap() {
+                    if key.kind == KeyEventKind::Press {
+                        match key.code {
+                            KeyCode::Left => {
+                                self.previous_page();
+                                self.show_page(&data);
+                            },
+
+                            KeyCode::Right => {
+                                self.next_page(total_pages);
+                                self.show_page(&data);
+                            },
+
+                            KeyCode::Esc | KeyCode::Char('0') => break,
+
+                            _ => {},
+                        }
+                    }
+                }
+            }
+
+            if last_refresh.elapsed() >= Duration::from_secs(3) {
+                match api_engine::fetch_prices() {
+                    Ok(new_data) => {
+                        data = new_data;
+
+                        let total_pages = data.len().div_ceil(self.page_size);
+
+                        self.page = self.page.min(
+                            total_pages.saturating_sub(1)
+                        );
+
+                        self.show_page(&data);
+                    },
+
+                    Err(_) => {},
+                }
+
+                last_refresh = Instant::now();
+            }
         }
+
+        disable_raw_mode().unwrap();
+        ui::show_cursor();
     }
 
 
+    fn show_page(&self, data: &[Ticker]){
+        ui::reset_cursor();   
+        ui::clear_scrollback();
+        ui::hide_cursor();
+        ui::cryptomenu_show_ticker_header();
 
+        let total_tickers = data.len();
+        let total_pages = total_tickers.div_ceil(self.page_size);
+
+        for ticker in data.iter()
+            .skip(self.page * self.page_size)
+            .take(self.page_size)
+        {
+            ui::cryptomenu_show_ticker_row(
+                &ticker.symbol, 
+                &ticker.last_price,
+                &ticker.price_change_percent,
+                &ticker.high_price,
+                &ticker.low_price,
+                &ticker.quote_volume
+            );
+        }
+        ui::cryptomenu_show_ticker_footer(
+            if total_pages == 0 {0} else { self.page + 1 },
+            total_pages,
+            total_tickers
+        );
+        ui::cryptomenu_show_options();
+    }
+
+    fn next_page(&mut self, total_pages: usize){
+        if self.page + 1 < total_pages{
+            self.page += 1;
+        }
+    }
+
+    fn previous_page(&mut self){
+        if self.page - 1 > 0{
+            self.page -= 1;
+        }
+    }
+
+    fn go_to_page(&mut self, target_page: usize, total_pages: usize){
+        if target_page > 0 && target_page <= total_pages {
+            self.page = target_page - 1;
+        }
+    }
 
 }

@@ -154,21 +154,21 @@ pub fn cryptomenu_show_options(){
 
     println!(
         "{}{:<30}{:<30}{:<30}",
-        " ".repeat(23), "[1] Previous page", "[4] Search ticker", "[8] Top gainers"
+        " ".repeat(23), "[<-] Previous page", "[2] Search ticker", "[6] Top gainers"
     );
 
     println!(
         "{}{:<30}{:<30}{:<30}",
-        " ".repeat(23), "[2] Next page", "[5] Show ticker info", "[9] Top losers"
+        " ".repeat(23), "[->] Next page", "[3] Show ticker info", "[7] Top losers"
     );
 
     println!(
         "{}{:<30}{:<30}{:<30}",
-        " ".repeat(23), "[3] Go to page", "[6] Sort tickers", "[10] Top volume"
+        " ".repeat(23), "[ 1] Go to page", "[4] Sort tickers", "[8] Top volume"
     );
 
     println!(
         "{}{:<30}{:<30}{:<30}",
-        " ".repeat(23), "", "[7] Filter tickers", ""
+        " ".repeat(23), "", "[5] Filter tickers", ""
     );
 }

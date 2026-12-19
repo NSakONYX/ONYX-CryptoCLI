@@ -12,7 +12,7 @@ impl MainMenu {
         }
     }
 
-    pub fn run(&self){
+    pub fn run(&mut self){
         loop{
             let choice = self.choose_option();
 
