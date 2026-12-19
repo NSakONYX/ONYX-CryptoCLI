@@ -62,6 +62,7 @@ pub fn show_banner() {
     let subtitle = "   ━━━  C R Y P T O   C L I  ━━━";
 
     clear_screen();
+    println!("\n\n");
     type_print(banner, PURPLE, 2);
     type_print(subtitle, DARK_PURPLE, 40);
     println!();
@@ -70,6 +71,16 @@ pub fn show_banner() {
 pub fn show_main_menu(){
     println!("\n{PURPLE}[1]{RESET} Show crypto tickers   {PURPLE}[2]{RESET} Alerts menu   {PURPLE}[3]{RESET} AI raport   {PURPLE}[4]{RESET} Settings   {RED}[5]{RESET} Quit");
     println!("{PURPLE}{}{RESET}\n", "─".repeat(85));
+}
+
+pub fn input(prompt: &str) -> String {
+    print!("\n{GRAY}{}{RESET}", prompt);
+    io::stdout().flush().unwrap();
+
+    let mut value = String::new();
+    io::stdin().read_line(&mut value).unwrap();
+
+    value.trim().to_string()
 }
 
 pub fn input_int(prompt: &str, redraw: fn()) -> i32 {
@@ -172,3 +183,5 @@ pub fn cryptomenu_show_options(){
         " ".repeat(23), "", "[5] Filter tickers", ""
     );
 }
+
+

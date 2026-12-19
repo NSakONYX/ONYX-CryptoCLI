@@ -57,6 +57,24 @@ impl CryptoMenu{
                                 self.show_page(&data);
                             },
 
+                            KeyCode::Char('1') => {
+                                disable_raw_mode().unwrap();
+                                ui::show_cursor();
+
+                                let value = ui::input("Enter page number (auto-refresh paused): ");
+
+                                if let Ok(target_page) = value.parse::<usize>() {
+                                    self.go_to_page(target_page, total_pages);
+                                }
+
+                                enable_raw_mode().unwrap();
+                                ui::hide_cursor();
+
+                                ui::clear_screen();
+                                self.show_page(&data);
+                                last_refresh = Instant::now();
+                            }
+
                             KeyCode::Esc | KeyCode::Char('0') => break,
 
                             _ => {},
