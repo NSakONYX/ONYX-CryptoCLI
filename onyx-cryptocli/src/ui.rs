@@ -94,3 +94,12 @@ pub fn input_int(prompt: &str, redraw: fn()) -> i32 {
 pub fn wait(seconds: u64) {
     thread::sleep(Duration::from_secs(seconds));
 }
+
+pub fn cryptomenu_show_ticker_header() {
+    println!("\n{:<15} {:>24}", "SYMBOL", "PRICE");
+    println!("{PURPLE}{}{RESET}\n", "━".repeat(40));
+}
+
+pub fn cryptomenu_show_ticker_row(symbol: &str, price: &str) {
+    println!("{:<15} {:>24}", symbol, price);
+}
