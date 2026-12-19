@@ -40,11 +40,12 @@ impl CryptoMenu{
                         &ticker.quote_volume
                     );
                 }
-                ui::cryptomenu_show_ticker_options(
+                ui::cryptomenu_show_ticker_footer(
                     if total_pages == 0 {0} else { page + 1 },
                     total_pages,
                     total_tickers
                 );
+                ui::cryptomenu_show_options();
                 
             },
             Err(error) => {

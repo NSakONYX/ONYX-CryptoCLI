@@ -24,6 +24,7 @@ impl App {
     fn app_start(&self){
         ui::show_banner();
         ui::wait(2);
+        ui::show_cursor();
     }
 
     

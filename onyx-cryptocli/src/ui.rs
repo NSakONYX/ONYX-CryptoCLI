@@ -37,6 +37,7 @@ pub fn type_print(text: &str, color: &str, delay_ms: u64) {
 
     for ch in text.chars() {
         let _ = write!(out, "{ch}");
+        hide_cursor();
         if !delay.is_zero() {
             let _ = out.flush();
             thread::sleep(delay);
@@ -63,18 +64,17 @@ pub fn show_banner() {
     clear_screen();
     type_print(banner, PURPLE, 2);
     type_print(subtitle, DARK_PURPLE, 40);
-    hide_cursor();
     println!();
 }
 
 pub fn show_main_menu(){
-    println!("{PURPLE}[1]{RESET} Show crypto tickers   {PURPLE}[2]{RESET} Alerts menu   {PURPLE}[3]{RESET} AI raport   {PURPLE}[4]{RESET} Settings   {RED}[5]{RESET} Quit");
-    println!("{PURPLE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n{RESET}");
+    println!("\n{PURPLE}[1]{RESET} Show crypto tickers   {PURPLE}[2]{RESET} Alerts menu   {PURPLE}[3]{RESET} AI raport   {PURPLE}[4]{RESET} Settings   {RED}[5]{RESET} Quit");
+    println!("{PURPLE}{}{RESET}\n", "─".repeat(85));
 }
 
 pub fn input_int(prompt: &str, redraw: fn()) -> i32 {
     loop{
-        print!("{}", prompt);
+        print!("{GRAY}{}{RESET}", prompt);
         io::stdout().flush().unwrap();
 
         let mut input = String::new();
@@ -116,13 +116,18 @@ pub fn clear_scrollback() {
     io::stdout().flush().unwrap();
 }
 
+pub fn show_cursor() {
+    print!("\x1b[?25h");
+    io::stdout().flush().unwrap();
+}
+
 pub fn cryptomenu_show_ticker_header() {
-    println!("{:<15} {:>20} {:>20} {:>20} {:>20} {:>20}", "SYMBOL", "PRICE", "24H %", "24H HIGH", "24H LOW", "VOLUME");
+    println!("\n{:<15} {:>20} {:>20} {:>20} {:>20} {:>20}", "SYMBOL", "PRICE", "24H %", "24H HIGH", "24H LOW", "VOLUME");
     println!("{PURPLE}{}{RESET}", "─".repeat(120));
 }
 
-pub fn cryptomenu_show_ticker_options(page: usize, total_pages: usize, total_tickers: usize){
-    println!("\n{PURPLE}{}PAGE {} / {}  |  TOTAL TICKERS: {}{RESET}" , " ".repeat(43), page, total_pages, total_tickers);
+pub fn cryptomenu_show_ticker_footer(page: usize, total_pages: usize, total_tickers: usize){
+    println!("{PURPLE}{}PAGE {} / {}  |  TOTAL TICKERS: {}{RESET}\n" , " ".repeat(43), page, total_pages, total_tickers);
     println!{"{} {PURPLE}{}{RESET} {}", " ".repeat(20),"─".repeat(80)," ".repeat(20)}
 }
 
@@ -141,3 +146,29 @@ pub fn cryptomenu_show_ticker_row(symbol: &str, price: &str, day_change: &str, d
     println!("{}","─".repeat(120));
 }
 
+pub fn cryptomenu_show_options(){
+    println!(
+        "{PURPLE}{}{:<30}{:<30}{:<30}{RESET}",
+        " ".repeat(23), "NAVIGATION", "MARKET TOOLS", "MARKET OVERVIEW"
+    );
+
+    println!(
+        "{}{:<30}{:<30}{:<30}",
+        " ".repeat(23), "[1] Previous page", "[4] Search ticker", "[8] Top gainers"
+    );
+
+    println!(
+        "{}{:<30}{:<30}{:<30}",
+        " ".repeat(23), "[2] Next page", "[5] Show ticker info", "[9] Top losers"
+    );
+
+    println!(
+        "{}{:<30}{:<30}{:<30}",
+        " ".repeat(23), "[3] Go to page", "[6] Sort tickers", "[10] Top volume"
+    );
+
+    println!(
+        "{}{:<30}{:<30}{:<30}",
+        " ".repeat(23), "", "[7] Filter tickers", ""
+    );
+}
