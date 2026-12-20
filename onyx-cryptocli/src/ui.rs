@@ -179,8 +179,8 @@ pub fn cryptomenu_show_options(){
     );
 
     println!(
-        "{}{:<30}{:<30}{:<30}",
-        " ".repeat(23), "", "[5] Filter tickers", ""
+        "{}{:<30}{:<30}{RED}{}{GRAY}{}{RESET}",
+        " ".repeat(23), "", "[5] Filter tickers", "[esc] ", "Go back"
     );
 }
 

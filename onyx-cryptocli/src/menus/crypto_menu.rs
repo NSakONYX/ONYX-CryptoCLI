@@ -3,7 +3,7 @@ use crate::engines::api_engine::Ticker;
 use crate::ui;
 use std::io::repeat;
 use crossterm::event::{
-    poll, read, Event, KeyCode, KeyEventKind
+    poll, read, Event, KeyCode, KeyEventKind, KeyModifiers
 };
 use crossterm::terminal::{enable_raw_mode, disable_raw_mode};
 use std::time::{Duration, Instant};
@@ -73,7 +73,13 @@ impl CryptoMenu{
                                 ui::clear_screen();
                                 self.show_page(&data);
                                 last_refresh = Instant::now();
-                            }
+                            },
+
+                            KeyCode::Char('c') if key.modifiers.contains(KeyModifiers::CONTROL) => {
+                                disable_raw_mode().unwrap();
+                                ui::show_cursor();
+                                std::process::exit(0);
+                            },
 
                             KeyCode::Esc | KeyCode::Char('0') => break,
 
