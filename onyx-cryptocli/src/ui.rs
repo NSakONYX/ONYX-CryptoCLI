@@ -184,4 +184,6 @@ pub fn cryptomenu_show_options(){
     );
 }
 
-
+pub fn Show_ticker_info(ticker: &Ticker){
+    
+}
