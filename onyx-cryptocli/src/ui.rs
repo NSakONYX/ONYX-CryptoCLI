@@ -79,6 +79,16 @@ fn format_timestamp(timestamp: u64) -> String {
     }
 }
 
+fn change_color(value: f64) -> &'static str {
+    if value > 0.0 {
+        return GREEN;
+    } else if value < 0.0 {
+        return RED;
+    } else {
+        return GRAY;
+    }
+}
+
 pub fn show_main_menu(){
     println!("\n{PURPLE}[1]{RESET} Show crypto tickers   {PURPLE}[2]{RESET} Alerts menu   {PURPLE}[3]{RESET} AI raport   {PURPLE}[4]{RESET} Settings   {RED}[5]{RESET} Quit");
     println!("{PURPLE}{}{RESET}\n", "─".repeat(85));
@@ -196,6 +206,21 @@ pub fn cryptomenu_show_options(){
 }
 
 pub fn show_ticker_info(ticker: &Ticker){
+    let price_change = ticker.price_change
+        .parse::<f64>().unwrap_or(0.0);
+
+    let price_change_percent = ticker.price_change_percent
+        .parse::<f64>().unwrap_or(0.0);
+
+    let price_color = change_color(price_change);
+    let percent_color = change_color(price_change_percent);
+
+    let formatted_change = format!("{:+.8}", price_change);
+    let formatted_percent = format!("{:+.3}", price_change_percent);
+
+    let open_time = format_timestamp(ticker.open_time);
+    let close_time = format_timestamp(ticker.close_time);
+
 
     println!("\n{PURPLE}{:^125}{RESET}", "MARKET OVERVIEW");
     println!("{}{PURPLE}{}{RESET}", " ".repeat(3),"─".repeat(122));
@@ -210,11 +235,11 @@ pub fn show_ticker_info(ticker: &Ticker){
     );
     println!("{}{GRAY}{}{RESET}", " ".repeat(3),"─".repeat(122));
     println!(
-        "{YELLOW}{:^15}{RESET} {:^20} {:^20} {:^20} {:^25} {:^25}",
+        "{YELLOW}{:^15}{RESET} {:^20} {price_color}{:^20}{RESET} {percent_color}{:^20}{RESET} {:^25} {:^25}",
         ticker.symbol,
         ticker.last_price,
-        ticker.price_change,
-        ticker.price_change_percent,
+        formatted_change,
+        formatted_percent,
         ticker.weighted_avg_price,
         ticker.prev_close_price
     );
@@ -279,8 +304,8 @@ pub fn show_ticker_info(ticker: &Ticker){
     println!(
         "{:^20} {:^25} {:^20} {:^35} {:^25}",
         ticker.count,
-        ticker.open_time,
-        ticker.close_time,
+        open_time,
+        close_time,
         ticker.first_id,
         ticker.last_id
     );
