@@ -2,6 +2,7 @@ use std::io::{self, IsTerminal, Write};
 use std::thread;
 use std::time::Duration;
 use std::process::Command;
+use crate::engines::api_engine::Ticker;
 
 pub const PURPLE: &str = "\x1b[95m";
 pub const DARK_PURPLE: &str = "\x1b[35m";
@@ -185,5 +186,8 @@ pub fn cryptomenu_show_options(){
 }
 
 pub fn Show_ticker_info(ticker: &Ticker){
-    
+    println!("{PURPLE}{}{RESET}","─".repeat(120));
+    println!("\n{:<15} {:>20} {:>20} {:>20} {:>20} {:>20}", "SYMBOL", "LAST PRICE", "PRICE CHANGE", "PRICE CHANGE %", "WEIGHTED AVG. PRICE", "PREVIOSU CLOSE PRICE");
+    println!("{GRAY}{}{RESET}","─".repeat(120));
+    println!("\n{:<15} {:>20} {:>20} {:>20} {:>20} {:>20}", ticker.symbol, ticker.last_price, ticker.price_change, ticker.price_change_percent, ticker.weighted_avg_price, ticker.prev_close_price );
 }
