@@ -187,8 +187,7 @@ impl CryptoMenu{
         ui::clear_screen();
         
         if let Some(ticker) = searched_ticker {
-            println!("Symbol: {}", ticker.symbol);
-            println!("Price: {}", ticker.last_price);
+            ui::show_ticker_info(&ticker);
         } else {
             println!("Ticker not found.");
         }

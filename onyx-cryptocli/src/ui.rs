@@ -3,6 +3,7 @@ use std::thread;
 use std::time::Duration;
 use std::process::Command;
 use crate::engines::api_engine::Ticker;
+use chrono::{DateTime, Utc};
 
 pub const PURPLE: &str = "\x1b[95m";
 pub const DARK_PURPLE: &str = "\x1b[35m";
@@ -67,6 +68,15 @@ pub fn show_banner() {
     type_print(banner, PURPLE, 2);
     type_print(subtitle, DARK_PURPLE, 40);
     println!();
+}
+
+fn format_timestamp(timestamp: u64) -> String {
+    match DateTime::<Utc>::from_timestamp_millis(timestamp as i64) {
+        Some(datetime) => {
+            datetime.format("%d.%m.%Y %H:%M:%S").to_string()
+        },
+        None => String::from("Invalid timestamp"),
+    }
 }
 
 pub fn show_main_menu(){
@@ -185,9 +195,94 @@ pub fn cryptomenu_show_options(){
     );
 }
 
-pub fn Show_ticker_info(ticker: &Ticker){
-    println!("{PURPLE}{}{RESET}","─".repeat(120));
-    println!("\n{:<15} {:>20} {:>20} {:>20} {:>20} {:>20}", "SYMBOL", "LAST PRICE", "PRICE CHANGE", "PRICE CHANGE %", "WEIGHTED AVG. PRICE", "PREVIOSU CLOSE PRICE");
-    println!("{GRAY}{}{RESET}","─".repeat(120));
-    println!("\n{:<15} {:>20} {:>20} {:>20} {:>20} {:>20}", ticker.symbol, ticker.last_price, ticker.price_change, ticker.price_change_percent, ticker.weighted_avg_price, ticker.prev_close_price );
+pub fn show_ticker_info(ticker: &Ticker){
+
+    println!("\n{PURPLE}{:^125}{RESET}", "MARKET OVERVIEW");
+    println!("{}{PURPLE}{}{RESET}", " ".repeat(3),"─".repeat(122));
+    println!(
+        "{YELLOW}{:^15}{GRAY} {:^20} {:^20} {:^20} {:^25} {:^25}{RESET}",
+        "SYMBOL",
+        "LAST PRICE",
+        "PRICE CHANGE",
+        "PRICE CHANGE %",
+        "WEIGHTED AVG. PRICE",
+        "PREVIOUS CLOSE PRICE"
+    );
+    println!("{}{GRAY}{}{RESET}", " ".repeat(3),"─".repeat(122));
+    println!(
+        "{YELLOW}{:^15}{RESET} {:^20} {:^20} {:^20} {:^25} {:^25}",
+        ticker.symbol,
+        ticker.last_price,
+        ticker.price_change,
+        ticker.price_change_percent,
+        ticker.weighted_avg_price,
+        ticker.prev_close_price
+    );
+    println!("{}{}\n", " ".repeat(3),"─".repeat(122));
+
+
+    println!("\n{PURPLE}{:^125}{RESET}", "PRICE & ORDER BOOK");
+    println!("{}{PURPLE}{}{RESET}", " ".repeat(3),"─".repeat(122));
+    println!(
+        "{GRAY}{:^20} {:^25} {:^20} {:^35} {:^25}{RESET}",
+        "OPEN PRICE",
+        "24H HIGH",
+        "24H LOW",
+        "BEST BID PRICE",
+        "BEST ASK PRICE"
+    );
+    println!("{}{GRAY}{}{RESET}", " ".repeat(3),"─".repeat(122));
+    println!(
+        "{:^20} {:^25} {:^20} {:^35} {:^25}",
+        ticker.open_price,
+        ticker.high_price,
+        ticker.low_price,
+        ticker.bid_price,
+        ticker.ask_price
+    );
+    println!("{}{}\n", " ".repeat(3),"─".repeat(122));
+
+
+    println!("\n{PURPLE}{:^125}{RESET}", "VOLUME & LIQUIDITY");
+    println!("{}{PURPLE}{}{RESET}", " ".repeat(3),"─".repeat(122));
+    println!(
+        "{GRAY}{:^20} {:^25} {:^20} {:^35} {:^25}{RESET}",
+        "BASE ASSET VOL.",
+        "QUOTE ASSET VOL.",
+        "LAST TRADE QUANTITY",
+        "BEST BID QUANTITY",
+        "BEST ASK QUANTITY"
+    );
+    println!("{}{GRAY}{}{RESET}", " ".repeat(3),"─".repeat(122));
+    println!(
+        "{:^20} {:^25} {:^20} {:^35} {:^25}",
+        ticker.volume,
+        ticker.quote_volume,
+        ticker.last_qty,
+        ticker.bid_qty,
+        ticker.ask_qty
+    );
+    println!("{}{}\n", " ".repeat(3),"─".repeat(122));
+
+
+    println!("\n{PURPLE}{:^125}{RESET}", "TRADING STATISTICS");
+    println!("{}{PURPLE}{}{RESET}", " ".repeat(3),"─".repeat(122));
+    println!(
+        "{GRAY}{:^20} {:^25} {:^20} {:^35} {:^25}{RESET}",
+        "TOTAL TRADES",
+        "STATISTICS START TIME",
+        "STATISTICS END TIME",
+        "FIRST TRADE ID",
+        "LAST TRADE ID"
+    );
+    println!("{}{GRAY}{}{RESET}", " ".repeat(3),"─".repeat(122));
+    println!(
+        "{:^20} {:^25} {:^20} {:^35} {:^25}",
+        ticker.count,
+        ticker.open_time,
+        ticker.close_time,
+        ticker.first_id,
+        ticker.last_id
+    );
+    println!("{}{}\n", " ".repeat(3),"─".repeat(122));
 }
