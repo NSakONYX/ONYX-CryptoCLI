@@ -1,0 +1,2 @@
+- [ ] Aktualizacja wyborów w crypto menu (usuniecie show ticker info)
+- [ ] Stronicowanie w search ticker + modyfikacja metody wyszukiwania na Vec<&'data Ticker>
