@@ -191,7 +191,7 @@ pub fn cryptomenu_show_options(){
 
     println!(
         "{}{:<30}{:<30}{:<30}",
-        " ".repeat(23), "[->] Next page", "[3] Show ticker info", "[7] Top losers"
+        " ".repeat(23), "[->] Next page", "[3] Filter tickers", "[7] Top losers"
     );
 
     println!(
@@ -201,7 +201,7 @@ pub fn cryptomenu_show_options(){
 
     println!(
         "{}{:<30}{:<30}{RED}{}{GRAY}{}{RESET}",
-        " ".repeat(23), "", "[5] Filter tickers", "[esc] ", "Go back"
+        " ".repeat(23), "", "", "[esc] ", "Go back"
     );
 }
 
